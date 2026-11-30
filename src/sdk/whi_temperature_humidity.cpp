@@ -122,6 +122,9 @@ namespace whi_temperature_humidity
             value.key = "humidity";
             value.value = toStringWithPrecision(msg.humidity, 1);
             staMsg.values.push_back(value);
+            value.key = "pm25";
+            value.value = toStringWithPrecision(msg.pm25, 1);
+            staMsg.values.push_back(value);
         
             pub_state_->publish(staMsg);
 
