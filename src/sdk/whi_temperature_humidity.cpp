@@ -95,10 +95,8 @@ namespace whi_temperature_humidity
             elapsed_time_ = currentTime - lastTime;
             lastTime = currentTime;
  
-            auto res = sensor_->request("request_temp");
-            res = sensor_->acquireValues();
             whi_interfaces::msg::WhiTemperatureHumidity msg;
-            if (res)
+            if (sensor_->request("request_temp"))
             {
                 double temperature = 0.0, humidity = 0.0, pm25 = 0.0;
                 sensor_->getValues(temperature, humidity, pm25);
