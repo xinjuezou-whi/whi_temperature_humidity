@@ -63,8 +63,6 @@ namespace whi_temperature_humidity
 
         node_handle_->declare_parameter("loop_duration_temp", 10.0);
         node_handle_->get_parameter("loop_duration_temp", loop_duration_);
-
-        th_loop_ = std::thread(std::bind(&TemperatureHumidity::update, this));
         
         // publisher
         pub_temp_hum_ = node_handle_->create_publisher<whi_interfaces::msg::WhiTemperatureHumidity>(
@@ -75,6 +73,8 @@ namespace whi_temperature_humidity
         service_ = node_handle_->create_service<whi_interfaces::srv::WhiSrvTemperatureHumidity>(
             "temperature_humidity", 
             std::bind(&TemperatureHumidity::onService, this, std::placeholders::_1, std::placeholders::_2));
+
+		th_loop_ = std::thread(std::bind(&TemperatureHumidity::update, this));
     }
 
     template <typename T>
@@ -94,7 +94,7 @@ namespace whi_temperature_humidity
             auto currentTime = node_handle_->now();
             elapsed_time_ = currentTime - lastTime;
             lastTime = currentTime;
-            
+ 
             auto res = sensor_->request("request_temp");
             res = sensor_->acquireValues();
             whi_interfaces::msg::WhiTemperatureHumidity msg;

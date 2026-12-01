@@ -178,7 +178,20 @@ namespace whi_temperature_humidity
     std::cout << std::endl;
 #endif
                 
-                future_ = modbus_client_->async_send_request(request);
+                // future_ = modbus_client_->async_send_request(request);
+                modbus_client_->async_send_request(
+                    request,
+                    [this, request](rclcpp::Client<whi_interfaces::srv::WhiSrvModBus>::SharedFuture future)
+                    {
+                        if (future.get()->result)
+                        {
+                            parseValues(future.get()->data);
+                        }
+                        else
+                        {
+                            RCLCPP_ERROR(node_handle_->get_logger(), "ModBUS service failed");
+                        }
+                    });
 
                 return true;
             }
@@ -242,15 +255,7 @@ namespace whi_temperature_humidity
         }
         else if (modbus_client_)
         {
-            auto result = future_.get();
-            if (result->result)
-            {
-                return parseValues(future_.get()->data);
-            }
-            else
-            {
-                return false;
-            }
+            return true;
         }
         else
         {
