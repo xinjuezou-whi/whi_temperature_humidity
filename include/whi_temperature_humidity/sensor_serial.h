@@ -42,10 +42,10 @@ namespace whi_temperature_humidity
     public:
         void parseProtocol(const std::string& ProtocolConfig) override;
         bool request(const std::string& Param) override;
-        bool acquireValues() override;
         void getValues(double& Temperature, double& Humidity, double& Pm25) override;
 
     protected:
+        bool acquireValues();
         bool parseValues(const std::vector<uint8_t>& Raw);
 
     protected:

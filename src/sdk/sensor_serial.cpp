@@ -149,7 +149,14 @@ namespace whi_temperature_humidity
     std::cout << std::endl;
 #endif
 
-                return serial_inst_->write(data.data(), data.size()) > 0;
+                if (serial_inst_->write(data.data(), data.size()) > 0)
+                {
+                    return acquireValues();
+                }
+                else
+                {
+                    return false;
+                }
             }
             else if (modbus_client_)
             {
@@ -177,8 +184,7 @@ namespace whi_temperature_humidity
     }
     std::cout << std::endl;
 #endif
-                
-                // future_ = modbus_client_->async_send_request(request);
+
                 modbus_client_->async_send_request(
                     request,
                     [this, request](rclcpp::Client<whi_interfaces::srv::WhiSrvModBus>::SharedFuture future)
@@ -204,6 +210,14 @@ namespace whi_temperature_humidity
         {
             return false;
         }
+    }
+
+    void SensorSerial::getValues(double& Temperature, double& Humidity, double& Pm25)
+    {
+        std::lock_guard lk(data_mtx_);
+        Temperature = temperature_;
+        Humidity = humidity_;
+        Pm25 = pm25_;
     }
 
     bool SensorSerial::acquireValues()
@@ -253,22 +267,10 @@ namespace whi_temperature_humidity
                 return false;
             }
         }
-        else if (modbus_client_)
-        {
-            return true;
-        }
         else
         {
             return false;
         }
-    }
-
-    void SensorSerial::getValues(double& Temperature, double& Humidity, double& Pm25)
-    {
-        std::lock_guard lk(data_mtx_);
-        Temperature = temperature_;
-        Humidity = humidity_;
-        Pm25 = pm25_;
     }
 
     bool SensorSerial::parseValues(const std::vector<uint8_t>& Raw)

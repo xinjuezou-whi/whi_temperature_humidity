@@ -34,7 +34,6 @@ namespace whi_temperature_humidity
     public:
         virtual void parseProtocol(const std::string& ProtocolConfig) = 0;
         virtual bool request(const std::string& Param) = 0;
-        virtual bool acquireValues() = 0;
         virtual void getValues(double& Temperature, double& Humidity, double& Pm25) = 0;
 
     protected:
