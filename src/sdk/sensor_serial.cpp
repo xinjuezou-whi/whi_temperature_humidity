@@ -187,11 +187,11 @@ namespace whi_temperature_humidity
 
                 modbus_client_->async_send_request(
                     request,
-                    [this, request](rclcpp::Client<whi_interfaces::srv::WhiSrvModBus>::SharedFuture future)
+                    [this, request](rclcpp::Client<whi_interfaces::srv::WhiSrvModBus>::SharedFuture Future)
                     {
-                        if (future.get()->result)
+                        if (Future.get()->result)
                         {
-                            parseValues(future.get()->data);
+                            parseValues(Future.get()->data);
                         }
                         else
                         {

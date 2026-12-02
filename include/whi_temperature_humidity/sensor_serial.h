@@ -58,7 +58,6 @@ namespace whi_temperature_humidity
         double pm25_{ 0.0 };
         int device_addr_{ 0 };
         rclcpp::Client<whi_interfaces::srv::WhiSrvModBus>::SharedPtr modbus_client_{ nullptr };
-        rclcpp::Client<whi_interfaces::srv::WhiSrvModBus>::SharedFuture future_;
         std::mutex data_mtx_;
 	};
 } // namespace whi_indicators
